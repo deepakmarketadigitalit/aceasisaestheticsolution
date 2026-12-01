@@ -1,0 +1,89 @@
+import React from 'react';
+import { Helmet } from 'react-helmet';
+import { motion } from 'framer-motion';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import TreatmentCard from '@/components/TreatmentCard';
+import { getTreatmentsByCategory } from '@/data/treatments';
+
+const HairTreatmentsPage = () => {
+  const hairTreatments = getTreatmentsByCategory('hair');
+
+  return (
+    <>
+      <Helmet>
+        <title>Hair Treatments - PRP, GFC, PRF, Stem Cell | Aceasis Aesthetic Solution</title>
+        <meta
+          name="description"
+          content="Advanced hair restoration treatments in Kolkata including PRP, GFC Therapy, PRF Therapy, Stem Cell Therapy, and hair fall solutions. Expert care with proven results."
+        />
+      </Helmet>
+
+      <Header />
+
+      <div className="pt-20">
+        <section className="relative py-20 bg-gradient-to-br from-amber-50 via-white to-rose-50">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="text-center mb-12"
+            >
+              <h1 className="text-5xl md:text-6xl font-bold mb-6">
+                Hair <span className="bg-gradient-to-r from-amber-600 to-rose-600 bg-clip-text text-transparent">Treatments</span>
+              </h1>
+              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                Advanced hair restoration and regeneration treatments using cutting-edge technologies. 
+                Restore your confidence with our scientifically proven solutions.
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {hairTreatments.map((treatment, index) => (
+                <motion.div
+                  key={treatment.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                >
+                  <TreatmentCard treatment={treatment} />
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-16 bg-gradient-to-r from-amber-600 to-rose-600">
+          <div className="container mx-auto px-4 text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <h2 className="text-4xl font-bold text-white mb-6">
+                Not Sure Which Treatment is Right for You?
+              </h2>
+              <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+                Schedule a free consultation with our experts to get personalized recommendations.
+              </p>
+              <a
+                href="https://wa.me/919674257567"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block bg-white text-gray-900 font-semibold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors"
+              >
+                Book Free Consultation
+              </a>
+            </motion.div>
+          </div>
+        </section>
+      </div>
+
+      <Footer />
+    </>
+  );
+};
+
+export default HairTreatmentsPage;
