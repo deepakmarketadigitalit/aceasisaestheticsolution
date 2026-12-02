@@ -27,7 +27,7 @@ export const treatments = {
       ],
       duration: '45-60 minutes',
       sessions: '4-6 sessions recommended',
-      image: 'https://images.unsplash.com/photo-1587225438173-701d7edc94f9',
+      image: 'https://images.pexels.com/photos/28994388/pexels-photo-28994388.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1587225438173-701d7edc94f9',
       afterImage: 'https://images.unsplash.com/photo-1636708115148-cbfceb838f3f'
     },
@@ -58,7 +58,7 @@ export const treatments = {
       ],
       duration: '30-45 minutes',
       sessions: '3-4 sessions recommended',
-      image: 'https://images.unsplash.com/photo-1636708115148-cbfceb838f3f',
+      image: 'https://images.pexels.com/photos/28994390/pexels-photo-28994390.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1587225438173-701d7edc94f9',
       afterImage: 'https://images.unsplash.com/photo-1590540179852-2110a54f813a'
     },
@@ -89,7 +89,7 @@ export const treatments = {
       ],
       duration: '40-50 minutes',
       sessions: '4-5 sessions recommended',
-      image: 'https://images.unsplash.com/photo-1590540179852-2110a54f813a',
+      image: 'https://images.pexels.com/photos/29648642/pexels-photo-29648642.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1636708115148-cbfceb838f3f',
       afterImage: 'https://images.unsplash.com/photo-1590540179852-2110a54f813a'
     },
@@ -120,7 +120,7 @@ export const treatments = {
       ],
       duration: '60-90 minutes',
       sessions: '3-4 sessions recommended',
-      image: 'https://images.unsplash.com/photo-1587225438173-701d7edc94f9',
+      image: 'https://images.pexels.com/photos/27138340/pexels-photo-27138340.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1590540179852-2110a54f813a',
       afterImage: 'https://images.unsplash.com/photo-1636708115148-cbfceb838f3f'
     },
@@ -151,7 +151,7 @@ export const treatments = {
       ],
       duration: 'Varies by treatment plan',
       sessions: 'Customized program',
-      image: 'https://images.unsplash.com/photo-1636708115148-cbfceb838f3f',
+      image: 'https://images.pexels.com/photos/9755382/pexels-photo-9755382.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1587225438173-701d7edc94f9',
       afterImage: 'https://images.unsplash.com/photo-1590540179852-2110a54f813a'
     }
@@ -184,7 +184,7 @@ export const treatments = {
       ],
       duration: '15-60 minutes',
       sessions: '6-8 sessions recommended',
-      image: 'https://images.unsplash.com/photo-1452223355713-db7fc5eed0b9',
+      image: 'https://images.pexels.com/photos/3985354/pexels-photo-3985354.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1452223355713-db7fc5eed0b9',
       afterImage: 'https://images.unsplash.com/photo-1552693673-1bf958298935'
     },
@@ -215,7 +215,7 @@ export const treatments = {
       ],
       duration: '30-45 minutes',
       sessions: 'Monthly recommended',
-      image: 'https://images.unsplash.com/photo-1552693673-1bf958298935',
+      image: 'https://images.pexels.com/photos/18209809/pexels-photo-18209809.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1452223355713-db7fc5eed0b9',
       afterImage: 'https://images.unsplash.com/photo-1655655367617-ffe4910a34a9'
     },
@@ -246,7 +246,7 @@ export const treatments = {
       ],
       duration: '30-45 minutes',
       sessions: '4-6 sessions recommended',
-      image: 'https://images.unsplash.com/photo-1655655367617-ffe4910a34a9',
+      image: 'https://images.pexels.com/photos/10192208/pexels-photo-10192208.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1552693673-1bf958298935',
       afterImage: 'https://images.unsplash.com/photo-1655655367617-ffe4910a34a9'
     },
@@ -277,7 +277,7 @@ export const treatments = {
       ],
       duration: '45-60 minutes',
       sessions: '6-10 sessions recommended',
-      image: 'https://images.unsplash.com/photo-1452223355713-db7fc5eed0b9',
+      image: 'https://images.pexels.com/photos/6475989/pexels-photo-6475989.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1452223355713-db7fc5eed0b9',
       afterImage: 'https://images.unsplash.com/photo-1552693673-1bf958298935'
     },
@@ -308,7 +308,7 @@ export const treatments = {
       ],
       duration: '30-60 minutes',
       sessions: '6-8 sessions recommended',
-      image: 'https://images.unsplash.com/photo-1552693673-1bf958298935',
+      image: 'https://images.pexels.com/photos/5701545/pexels-photo-5701545.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1452223355713-db7fc5eed0b9',
       afterImage: 'https://images.unsplash.com/photo-1655655367617-ffe4910a34a9'
     },
@@ -339,7 +339,7 @@ export const treatments = {
       ],
       duration: '45-60 minutes',
       sessions: '8-10 sessions recommended',
-      image: 'https://images.unsplash.com/photo-1655655367617-ffe4910a34a9',
+      image: 'https://images.pexels.com/photos/30809946/pexels-photo-30809946.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1452223355713-db7fc5eed0b9',
       afterImage: 'https://images.unsplash.com/photo-1552693673-1bf958298935'
     },
@@ -370,7 +370,7 @@ export const treatments = {
       ],
       duration: '20-30 minutes',
       sessions: '10-12 sessions recommended',
-      image: 'https://images.unsplash.com/photo-1452223355713-db7fc5eed0b9',
+      image: 'https://images.pexels.com/photos/6191543/pexels-photo-6191543.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1452223355713-db7fc5eed0b9',
       afterImage: 'https://images.unsplash.com/photo-1655655367617-ffe4910a34a9'
     },
@@ -401,7 +401,7 @@ export const treatments = {
       ],
       duration: '60-90 minutes',
       sessions: '1-2 sessions per year',
-      image: 'https://images.unsplash.com/photo-1552693673-1bf958298935',
+      image: 'https://images.pexels.com/photos/5069425/pexels-photo-5069425.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1452223355713-db7fc5eed0b9',
       afterImage: 'https://images.unsplash.com/photo-1655655367617-ffe4910a34a9'
     },
@@ -432,7 +432,7 @@ export const treatments = {
       ],
       duration: '15-30 minutes',
       sessions: 'Results last 6-12 months',
-      image: 'https://images.unsplash.com/photo-1655655367617-ffe4910a34a9',
+      image: 'https://images.pexels.com/photos/4586708/pexels-photo-4586708.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1452223355713-db7fc5eed0b9',
       afterImage: 'https://images.unsplash.com/photo-1552693673-1bf958298935'
     },
@@ -463,7 +463,7 @@ export const treatments = {
       ],
       duration: '45-60 minutes',
       sessions: '4-6 sessions recommended',
-      image: 'https://images.unsplash.com/photo-1452223355713-db7fc5eed0b9',
+      image: 'https://images.pexels.com/photos/39303923/pexels-photo-39303923.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1655655367617-ffe4910a34a9',
       afterImage: 'https://images.unsplash.com/photo-1552693673-1bf958298935'
     }
