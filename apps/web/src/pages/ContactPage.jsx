@@ -1,15 +1,28 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Clock, Mail, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Clock, MessageCircle, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getAllTreatments } from '@/data/treatments';
+import { sendContactEmail } from '@/lib/contactApi';
 
 const ContactPage = () => {
   const { toast } = useToast();
+  const startedAtRef = useRef(Date.now());
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [isInquirySubmitting, setIsInquirySubmitting] = useState(false);
+  const [inquiryError, setInquiryError] = useState('');
+  const [inquiryData, setInquiryData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    message: '',
+    website: ''
+  });
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -17,7 +30,8 @@ const ContactPage = () => {
     treatment: '',
     date: '',
     time: '',
-    message: ''
+    message: '',
+    website: ''
   });
 
   const treatments = getAllTreatments();
@@ -29,49 +43,103 @@ const ContactPage = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitError('');
 
     if (!formData.name || !formData.phone || !formData.email || !formData.treatment || !formData.date) {
-      toast({
-        title: "Missing Information",
-        description: "Please fill in all required fields.",
-        variant: "destructive"
-      });
+      setSubmitError('Please fill in all required fields.');
       return;
     }
 
-    const appointments = JSON.parse(localStorage.getItem('appointments') || '[]');
-    const newAppointment = {
-      id: Date.now(),
-      ...formData,
-      createdAt: new Date().toISOString()
-    };
-    appointments.push(newAppointment);
-    localStorage.setItem('appointments', JSON.stringify(appointments));
+    setIsSubmitting(true);
 
-    toast({
-      title: "Appointment Booked Successfully! 🎉",
-      description: "We'll contact you soon to confirm your appointment."
-    });
+    try {
+      await sendContactEmail({
+        ...formData,
+        type: 'appointment',
+        startedAt: startedAtRef.current
+      });
 
-    setFormData({
-      name: '',
-      phone: '',
-      email: '',
-      treatment: '',
-      date: '',
-      time: '',
-      message: ''
+      const appointments = JSON.parse(localStorage.getItem('appointments') || '[]');
+      const newAppointment = {
+        id: Date.now(),
+        ...formData,
+        createdAt: new Date().toISOString()
+      };
+      appointments.push(newAppointment);
+      localStorage.setItem('appointments', JSON.stringify(appointments));
+
+      toast({
+        title: "Appointment Booked Successfully! 🎉",
+        description: "We'll contact you soon to confirm your appointment."
+      });
+
+      setFormData({
+        name: '',
+        phone: '',
+        email: '',
+        treatment: '',
+        date: '',
+        time: '',
+        message: '',
+        website: ''
+      });
+      startedAtRef.current = Date.now();
+    } catch (error) {
+      setSubmitError(error.message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleInquiryChange = (e) => {
+    setInquiryData({
+      ...inquiryData,
+      [e.target.name]: e.target.value
     });
   };
 
-  const handleInquirySubmit = (e) => {
+  const handleInquirySubmit = async (e) => {
     e.preventDefault();
-    toast({
-      title: "Inquiry Sent Successfully! 📧",
-      description: "We'll get back to you within 24 hours."
-    });
+    setInquiryError('');
+
+    if (!inquiryData.name.trim() || !inquiryData.email.trim() || !inquiryData.message.trim()) {
+      setInquiryError('Please fill in all required fields.');
+      return;
+    }
+
+    setIsInquirySubmitting(true);
+
+    try {
+      await sendContactEmail({
+        name: inquiryData.name,
+        email: inquiryData.email,
+        phone: inquiryData.phone,
+        message: inquiryData.message,
+        website: inquiryData.website,
+        type: 'quick-inquiry',
+        startedAt: startedAtRef.current
+      });
+
+      toast({
+        title: "Inquiry Sent Successfully! 📧",
+        description: "We'll get back to you within 24 hours."
+      });
+
+      setInquiryData({
+        name: '',
+        email: '',
+        phone: '',
+        message: '',
+        website: ''
+      });
+      startedAtRef.current = Date.now();
+    } catch (error) {
+      setInquiryError(error.message);
+    } finally {
+      setIsInquirySubmitting(false);
+    }
   };
 
   return (
@@ -112,6 +180,19 @@ const ContactPage = () => {
               >
                 <h2 className="text-3xl font-bold mb-6">Book Your Appointment</h2>
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="website">Website</label>
+                    <input
+                      type="text"
+                      id="website"
+                      name="website"
+                      value={formData.website}
+                      onChange={handleChange}
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
+                  </div>
+
                   <div>
                     <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
                       Full Name *
@@ -242,11 +323,19 @@ const ContactPage = () => {
                     />
                   </div>
 
+                  {submitError && (
+                    <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                      {submitError}
+                    </div>
+                  )}
+
                   <Button
                     type="submit"
+                    disabled={isSubmitting}
                     className="w-full bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-700 hover:to-rose-700 text-white py-6 text-lg"
                   >
-                    Book Appointment
+                    {isSubmitting && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
+                    {isSubmitting ? 'Sending...' : 'Book Appointment'}
                   </Button>
                 </form>
               </motion.div>
@@ -326,29 +415,68 @@ const ContactPage = () => {
                 <div className="bg-gradient-to-br from-amber-50 to-rose-50 rounded-2xl shadow-xl p-8">
                   <h3 className="text-2xl font-bold mb-4">Quick Inquiry</h3>
                   <form onSubmit={handleInquirySubmit} className="space-y-4">
+                    <div className="sr-only" aria-hidden="true">
+                      <label htmlFor="inquiry-website">Website</label>
+                      <input
+                        type="text"
+                        id="inquiry-website"
+                        name="website"
+                        value={inquiryData.website}
+                        onChange={handleInquiryChange}
+                        tabIndex={-1}
+                        autoComplete="off"
+                      />
+                    </div>
+
                     <input
                       type="text"
+                      name="name"
+                      value={inquiryData.name}
+                      onChange={handleInquiryChange}
                       placeholder="Your Name"
                       required
                       className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-600 focus:border-transparent text-gray-900 bg-white"
                     />
                     <input
                       type="email"
+                      name="email"
+                      value={inquiryData.email}
+                      onChange={handleInquiryChange}
                       placeholder="Your Email"
                       required
                       className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-600 focus:border-transparent text-gray-900 bg-white"
                     />
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={inquiryData.phone}
+                      onChange={handleInquiryChange}
+                      placeholder="Your Phone (optional)"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-600 focus:border-transparent text-gray-900 bg-white"
+                    />
                     <textarea
+                      name="message"
+                      value={inquiryData.message}
+                      onChange={handleInquiryChange}
                       placeholder="Your Message"
                       rows={4}
                       required
                       className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-600 focus:border-transparent text-gray-900 bg-white"
                     />
+
+                    {inquiryError && (
+                      <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                        {inquiryError}
+                      </div>
+                    )}
+
                     <Button
                       type="submit"
+                      disabled={isInquirySubmitting}
                       className="w-full bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-700 hover:to-rose-700 text-white"
                     >
-                      Send Inquiry
+                      {isInquirySubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                      {isInquirySubmitting ? 'Sending...' : 'Send Inquiry'}
                     </Button>
                   </form>
                 </div>

@@ -1,11 +1,15 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { MessageCircle, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
+import ContactFormDialog from '@/components/ContactFormDialog';
 
 const TreatmentCard = ({ treatment }) => {
-  const navigate = useNavigate();
+  const [contactOpen, setContactOpen] = useState(false);
+
+  const whatsappUrl = `https://wa.me/919674257567?text=${encodeURIComponent(
+    `Hi, I would like to know more about ${treatment.shortName}.`
+  )}`;
 
   return (
     <motion.div
@@ -29,15 +33,35 @@ const TreatmentCard = ({ treatment }) => {
       
       <div className="p-6">
         <p className="text-gray-600 mb-6 line-clamp-3">{treatment.description}</p>
-        
-        <Button
-          onClick={() => navigate(`/treatment/${treatment.id}`)}
-          className="w-full bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-700 hover:to-rose-700 text-white group/btn"
-        >
-          Learn More
-          <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-        </Button>
+
+        <div className="space-y-2">
+          <Button
+            asChild
+            className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white"
+          >
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="mr-2 h-4 w-4" />
+              WhatsApp
+            </a>
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setContactOpen(true)}
+            className="w-full border-amber-600 text-amber-700 hover:bg-amber-50 hover:text-amber-800"
+          >
+            <Send className="mr-2 h-4 w-4" />
+            Contact Form
+          </Button>
+        </div>
       </div>
+
+      <ContactFormDialog
+        open={contactOpen}
+        onOpenChange={setContactOpen}
+        treatmentName={treatment.shortName}
+      />
     </motion.div>
   );
 };

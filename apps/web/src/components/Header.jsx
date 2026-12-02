@@ -31,10 +31,8 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-lg'
-          : 'bg-transparent'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white ${
+        isScrolled ? 'shadow-lg' : 'shadow-sm'
       }`}
     >
       <div className="container mx-auto px-4">
@@ -44,7 +42,7 @@ const Header = () => {
               <span className="bg-gradient-to-r from-amber-600 to-rose-600 bg-clip-text text-transparent">
                 Aceasis
               </span>
-              <span className={`ml-2 ${isScrolled ? 'text-gray-800' : 'text-white'}`}>
+              <span className="ml-2 text-gray-800">
                 Aesthetic Solution
               </span>
             </div>
@@ -58,9 +56,7 @@ const Header = () => {
                 className={`font-medium transition-colors relative group ${
                   isActivePath(link.path)
                     ? 'text-amber-600'
-                    : isScrolled
-                    ? 'text-gray-700 hover:text-amber-600'
-                    : 'text-white hover:text-amber-300'
+                    : 'text-gray-700 hover:text-amber-600'
                 }`}
               >
                 {link.name}
@@ -87,7 +83,7 @@ const Header = () => {
 
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`lg:hidden p-2 ${isScrolled ? 'text-gray-800' : 'text-white'}`}
+            className="lg:hidden p-2 text-gray-800"
           >
             {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>

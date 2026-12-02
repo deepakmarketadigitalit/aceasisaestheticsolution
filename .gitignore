@@ -6,6 +6,7 @@ dist/
 .vercel/
 .env
 .env.*
+!.env.example
 apps/pocketbase/pb_data/
 apps/pocketbase/pocketbase
 vault/sessions/
