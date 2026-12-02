@@ -21,7 +21,7 @@ const ContactFormDialog = ({ open, onOpenChange, treatmentName = '' }) => {
     name: '',
     phone: '',
     email: '',
-    treatment: treatmentName,
+    treatment: '',
     message: '',
     website: '',
   });
@@ -36,7 +36,7 @@ const ContactFormDialog = ({ open, onOpenChange, treatmentName = '' }) => {
         name: '',
         phone: '',
         email: '',
-        treatment: treatmentName,
+        treatment: '',
         message: '',
         website: '',
       });
@@ -97,7 +97,7 @@ const ContactFormDialog = ({ open, onOpenChange, treatmentName = '' }) => {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md bg-white text-gray-900 border-gray-200">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-lg max-h-[90vh] overflow-y-auto bg-white text-gray-900 border-gray-200">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold text-gray-900">
             Book a Consultation
@@ -121,78 +121,82 @@ const ContactFormDialog = ({ open, onOpenChange, treatmentName = '' }) => {
             />
           </div>
 
-          <div>
-            <label htmlFor="enquiry-name" className="block text-sm font-semibold text-gray-700 mb-2">
-              Full Name *
-            </label>
-            <input
-              type="text"
-              id="enquiry-name"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-600 focus:border-transparent text-gray-900 bg-white"
-              placeholder="Enter your full name"
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="enquiry-name" className="block text-sm font-semibold text-gray-700 mb-2">
+                Full Name *
+              </label>
+              <input
+                type="text"
+                id="enquiry-name"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-600 focus:border-transparent text-gray-900 bg-white"
+                placeholder="Enter your full name"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="enquiry-phone" className="block text-sm font-semibold text-gray-700 mb-2">
+                Phone Number *
+              </label>
+              <input
+                type="tel"
+                id="enquiry-phone"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                required
+                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-600 focus:border-transparent text-gray-900 bg-white"
+                placeholder="Enter your phone number"
+              />
+            </div>
           </div>
 
-          <div>
-            <label htmlFor="enquiry-phone" className="block text-sm font-semibold text-gray-700 mb-2">
-              Phone Number *
-            </label>
-            <input
-              type="tel"
-              id="enquiry-phone"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-600 focus:border-transparent text-gray-900 bg-white"
-              placeholder="Enter your phone number"
-            />
-          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="enquiry-email" className="block text-sm font-semibold text-gray-700 mb-2">
+                Email Address *
+              </label>
+              <input
+                type="email"
+                id="enquiry-email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-600 focus:border-transparent text-gray-900 bg-white"
+                placeholder="Enter your email address"
+              />
+            </div>
 
-          <div>
-            <label htmlFor="enquiry-email" className="block text-sm font-semibold text-gray-700 mb-2">
-              Email Address *
-            </label>
-            <input
-              type="email"
-              id="enquiry-email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-600 focus:border-transparent text-gray-900 bg-white"
-              placeholder="Enter your email address"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="enquiry-treatment" className="block text-sm font-semibold text-gray-700 mb-2">
-              Treatment of Interest *
-            </label>
-            <select
-              id="enquiry-treatment"
-              name="treatment"
-              value={formData.treatment}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-600 focus:border-transparent text-gray-900 bg-white"
-            >
-              <option value="">Select a treatment</option>
-              <optgroup label="Hair Treatments">
-                {treatments.filter(t => t.category === 'hair').map(t => (
-                  <option key={t.id} value={t.shortName}>{t.shortName}</option>
-                ))}
-              </optgroup>
-              <optgroup label="Skin Treatments">
-                {treatments.filter(t => t.category === 'skin').map(t => (
-                  <option key={t.id} value={t.shortName}>{t.shortName}</option>
-                ))}
-              </optgroup>
-            </select>
+            <div>
+              <label htmlFor="enquiry-treatment" className="block text-sm font-semibold text-gray-700 mb-2">
+                Treatment of Interest *
+              </label>
+              <select
+                id="enquiry-treatment"
+                name="treatment"
+                value={formData.treatment}
+                onChange={handleChange}
+                required
+                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-600 focus:border-transparent text-gray-900 bg-white"
+              >
+                <option value="">Select a treatment</option>
+                <optgroup label="Hair Treatments">
+                  {treatments.filter(t => t.category === 'hair').map(t => (
+                    <option key={t.id} value={t.shortName}>{t.shortName}</option>
+                  ))}
+                </optgroup>
+                <optgroup label="Skin Treatments">
+                  {treatments.filter(t => t.category === 'skin').map(t => (
+                    <option key={t.id} value={t.shortName}>{t.shortName}</option>
+                  ))}
+                </optgroup>
+              </select>
+            </div>
           </div>
 
           <div>
