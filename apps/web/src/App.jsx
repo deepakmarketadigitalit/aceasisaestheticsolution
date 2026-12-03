@@ -9,6 +9,7 @@ import TreatmentDetail from '@/pages/TreatmentDetail';
 import BeforeAfterGallery from '@/pages/BeforeAfterGallery';
 import TeamPage from '@/pages/TeamPage';
 import ContactPage from '@/pages/ContactPage';
+import ThankYouPage from '@/pages/ThankYouPage';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
         <Route path="/before-after" element={<BeforeAfterGallery />} />
         <Route path="/team" element={<TeamPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/thank-you" element={<ThankYouPage />} />
       </Routes>
       <Toaster />
     </Router>

@@ -1,16 +1,16 @@
 import React, { useRef, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { MapPin, Phone, Clock, MessageCircle, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useToast } from '@/components/ui/use-toast';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getAllTreatments } from '@/data/treatments';
 import { sendContactEmail } from '@/lib/contactApi';
 
 const ContactPage = () => {
-  const { toast } = useToast();
+  const navigate = useNavigate();
   const startedAtRef = useRef(Date.now());
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
@@ -70,11 +70,6 @@ const ContactPage = () => {
       appointments.push(newAppointment);
       localStorage.setItem('appointments', JSON.stringify(appointments));
 
-      toast({
-        title: "Appointment Booked Successfully! 🎉",
-        description: "We'll contact you soon to confirm your appointment."
-      });
-
       setFormData({
         name: '',
         phone: '',
@@ -86,6 +81,15 @@ const ContactPage = () => {
         website: ''
       });
       startedAtRef.current = Date.now();
+
+      navigate('/thank-you', {
+        state: {
+          name: formData.name.trim(),
+          treatment: formData.treatment,
+          date: formData.date,
+          type: 'appointment'
+        }
+      });
     } catch (error) {
       setSubmitError(error.message);
     } finally {
@@ -122,11 +126,6 @@ const ContactPage = () => {
         startedAt: startedAtRef.current
       });
 
-      toast({
-        title: "Inquiry Sent Successfully! 📧",
-        description: "We'll get back to you within 24 hours."
-      });
-
       setInquiryData({
         name: '',
         email: '',
@@ -135,6 +134,13 @@ const ContactPage = () => {
         website: ''
       });
       startedAtRef.current = Date.now();
+
+      navigate('/thank-you', {
+        state: {
+          name: inquiryData.name.trim(),
+          type: 'quick-inquiry'
+        }
+      });
     } catch (error) {
       setInquiryError(error.message);
     } finally {

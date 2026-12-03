@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useToast } from '@/components/ui/use-toast';
 import { getAllTreatments } from '@/data/treatments';
 import { sendContactEmail } from '@/lib/contactApi';
 import {
@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/dialog';
 
 const ContactFormDialog = ({ open, onOpenChange, treatmentName = '' }) => {
-  const { toast } = useToast();
+  const navigate = useNavigate();
   const treatments = getAllTreatments();
   const startedAtRef = useRef(Date.now());
 
@@ -81,13 +81,16 @@ const ContactFormDialog = ({ open, onOpenChange, treatmentName = '' }) => {
         type: 'enquiry',
       });
 
-      toast({
-        title: 'Enquiry Sent Successfully! 🎉',
-        description: `Thank you ${formData.name.trim()}. We'll contact you soon about ${formData.treatment}.`,
-      });
-
       setFormData(createEmptyForm());
       onOpenChange(false);
+
+      navigate('/thank-you', {
+        state: {
+          name: formData.name.trim(),
+          treatment: formData.treatment,
+          type: 'enquiry',
+        },
+      });
     } catch (error) {
       setErrorMessage(error.message);
     } finally {
