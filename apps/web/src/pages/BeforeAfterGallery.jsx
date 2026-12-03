@@ -184,7 +184,7 @@ const BeforeAfterGallery = () => {
                 size="lg"
                 className="bg-white text-gray-900 hover:bg-gray-100 text-lg px-8 py-6"
               >
-                <a href="https://wa.me/919674257567" target="_blank" rel="noopener noreferrer">
+                <a href="https://wa.me/919674188313" target="_blank" rel="noopener noreferrer">
                   Book Your Consultation
                 </a>
               </Button>

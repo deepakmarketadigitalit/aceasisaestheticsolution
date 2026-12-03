@@ -148,7 +148,7 @@ const ContactPage = () => {
         <title>Contact Us - Book Appointment | Aceasis Aesthetic Solution</title>
         <meta
           name="description"
-          content="Book your appointment at Aceasis Aesthetic Solution. Visit us at Ramtanu Lahiri Road, New Alipore, Kolkata. Call 9674257567 for consultations."
+          content="Book your appointment at Aceasis Aesthetic Solution. Visit us at Ramtanu Lahiri Road, New Alipore, Kolkata. Call 9674188313 for consultations."
         />
       </Helmet>
 
@@ -369,8 +369,8 @@ const ContactPage = () => {
                       </div>
                       <div>
                         <p className="font-semibold text-gray-900 mb-1">Phone</p>
-                        <a href="tel:9674257567" className="text-amber-600 hover:text-amber-700 font-medium">
-                          9674257567
+                        <a href="tel:9674188313" className="text-amber-600 hover:text-amber-700 font-medium">
+                          9674188313
                         </a>
                       </div>
                     </div>
@@ -393,7 +393,7 @@ const ContactPage = () => {
                     asChild
                     className="w-full mt-6 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white"
                   >
-                    <a href="https://wa.me/919674257567" target="_blank" rel="noopener noreferrer">
+                    <a href="https://wa.me/919674188313" target="_blank" rel="noopener noreferrer">
                       <MessageCircle className="h-5 w-5 mr-2" />
                       WhatsApp Us Now
                     </a>

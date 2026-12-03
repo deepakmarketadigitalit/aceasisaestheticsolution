@@ -7,7 +7,7 @@ import ContactFormDialog from '@/components/ContactFormDialog';
 const TreatmentCard = ({ treatment }) => {
   const [contactOpen, setContactOpen] = useState(false);
 
-  const whatsappUrl = `https://wa.me/919674257567?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/919674188313?text=${encodeURIComponent(
     `Hi, I would like to know more about ${treatment.shortName}.`
   )}`;
 

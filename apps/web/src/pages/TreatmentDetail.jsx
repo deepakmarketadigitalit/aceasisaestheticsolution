@@ -98,7 +98,7 @@ const TreatmentDetail = () => {
                     variant="outline"
                     className="w-full border-2 border-amber-600 text-amber-600 hover:bg-amber-50"
                   >
-                    <a href="https://wa.me/919674257567" target="_blank" rel="noopener noreferrer">
+                    <a href="https://wa.me/919674188313" target="_blank" rel="noopener noreferrer">
                       <Phone className="h-5 w-5 mr-2" />
                       WhatsApp Consultation
                     </a>

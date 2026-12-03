@@ -74,9 +74,9 @@ const Header = () => {
               asChild
               className="bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-700 hover:to-rose-700 text-white"
             >
-              <a href="https://wa.me/919674257567" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/919674188313" target="_blank" rel="noopener noreferrer">
                 <Phone className="h-4 w-4 mr-2" />
-                WhatsApp: 9674257567
+                WhatsApp: 9674188313
               </a>
             </Button>
           </div>
@@ -117,9 +117,9 @@ const Header = () => {
                 asChild
                 className="bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-700 hover:to-rose-700 text-white w-full"
               >
-                <a href="https://wa.me/919674257567" target="_blank" rel="noopener noreferrer">
+                <a href="https://wa.me/919674188313" target="_blank" rel="noopener noreferrer">
                   <Phone className="h-4 w-4 mr-2" />
-                  WhatsApp: 9674257567
+                  WhatsApp: 9674188313
                 </a>
               </Button>
             </nav>

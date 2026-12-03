@@ -138,7 +138,7 @@ const TeamPage = () => {
                 Schedule a personalized consultation with our specialists to discuss your concerns and goals.
               </p>
               <a
-                href="https://wa.me/919674257567"
+                href="https://wa.me/919674188313"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block bg-white text-gray-900 font-semibold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors"
