@@ -1,4 +1,4 @@
-const nodemailer = require('nodemailer');
+import nodemailer from 'nodemailer';
 
 const MAX_PAYLOAD_BYTES = 20 * 1024;
 const MIN_FILL_TIME_MS = 2000;
@@ -141,7 +141,7 @@ function buildEmailHtml(values, meta) {
   `;
 }
 
-module.exports = async function handler(req, res) {
+export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ ok: false, error: 'Method not allowed.' });
