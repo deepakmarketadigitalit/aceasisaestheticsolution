@@ -21,14 +21,22 @@ export async function sendContactEmail(payload) {
   }
 
   let data = {};
+  const contentType = response.headers.get('content-type') || '';
   try {
-    data = await response.json();
+    if (contentType.includes('application/json')) {
+      data = await response.json();
+    } else {
+      const text = await response.text();
+      data = { error: text.slice(0, 200) };
+    }
   } catch {
     data = {};
   }
 
   if (!response.ok || !data.ok) {
-    const error = new Error(data.error || 'We could not send your message. Please try again.');
+    const error = new Error(
+      data.error || `We could not send your message (status ${response.status}). Please try again.`
+    );
     error.fieldErrors = data.errors || {};
     error.status = response.status;
     throw error;
