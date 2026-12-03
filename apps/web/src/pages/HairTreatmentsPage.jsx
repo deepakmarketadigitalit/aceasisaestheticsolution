@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
+import { MessageCircle, Phone } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import TreatmentCard from '@/components/TreatmentCard';
@@ -68,14 +69,24 @@ const HairTreatmentsPage = () => {
               <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
                 Schedule a free consultation with our experts to get personalized recommendations.
               </p>
-              <a
-                href="https://wa.me/919674188313"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block bg-white text-gray-900 font-semibold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors"
-              >
-                Book Free Consultation
-              </a>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a
+                  href="https://wa.me/919674188313"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center bg-white text-gray-900 font-semibold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors"
+                >
+                  <MessageCircle className="h-5 w-5 mr-2" />
+                  Book Free Consultation
+                </a>
+                <a
+                  href="tel:+919674188313"
+                  className="inline-flex items-center justify-center border-2 border-white text-white font-semibold px-8 py-4 rounded-lg hover:bg-white hover:text-gray-900 transition-colors"
+                >
+                  <Phone className="h-5 w-5 mr-2" />
+                  Call Now
+                </a>
+              </div>
             </motion.div>
           </div>
         </section>

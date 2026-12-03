@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageCircle, Send } from 'lucide-react';
+import { MessageCircle, Send, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import ContactFormDialog from '@/components/ContactFormDialog';
@@ -35,15 +35,27 @@ const TreatmentCard = ({ treatment }) => {
         <p className="text-gray-600 mb-6 line-clamp-3">{treatment.description}</p>
 
         <div className="space-y-2">
-          <Button
-            asChild
-            className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white"
-          >
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="mr-2 h-4 w-4" />
-              WhatsApp
-            </a>
-          </Button>
+          <div className="grid grid-cols-2 gap-2">
+            <Button
+              asChild
+              className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white"
+            >
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="mr-2 h-4 w-4" />
+                WhatsApp
+              </a>
+            </Button>
+
+            <Button
+              asChild
+              className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white"
+            >
+              <a href="tel:+919674188313">
+                <Phone className="mr-2 h-4 w-4" />
+                Call Now
+              </a>
+            </Button>
+          </div>
 
           <Button
             type="button"
