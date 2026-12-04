@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -6,6 +6,13 @@ import { CheckCircle2, CalendarDays, MessageCircle, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { trackLead } from '@/lib/gtm';
+
+const LEAD_FORM_NAMES = {
+  enquiry: 'consultation_dialog',
+  appointment: 'appointment_form',
+  'quick-inquiry': 'quick_inquiry_form',
+};
 
 const ThankYouPage = () => {
   const { state } = useLocation();
@@ -13,6 +20,35 @@ const ThankYouPage = () => {
   const isAppointment = state?.type === 'appointment';
   const treatment = state?.treatment;
   const date = state?.date;
+  const leadId = state?.leadId;
+  const leadType = state?.type;
+
+  // Both the contact page forms and the popup form land here after a successful
+  // submit, so this is the single place a conversion is fired. The leadId guard
+  // keeps a refresh or back-navigation from counting the same lead twice.
+  useEffect(() => {
+    if (!leadId || !leadType) {
+      return;
+    }
+
+    const storageKey = `aceasis_lead_tracked:${leadId}`;
+
+    try {
+      if (sessionStorage.getItem(storageKey)) {
+        return;
+      }
+      sessionStorage.setItem(storageKey, '1');
+    } catch {
+      // Storage can be unavailable in private mode; the event still fires once per load.
+    }
+
+    trackLead({
+      formName: LEAD_FORM_NAMES[leadType] || 'unknown_form',
+      leadType,
+      treatment: treatment || '',
+      leadId,
+    });
+  }, [leadId, leadType, treatment]);
 
   return (
     <>

@@ -4,6 +4,7 @@ import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { getAllTreatments } from '@/data/treatments';
 import { sendContactEmail } from '@/lib/contactApi';
+import { createLeadId, trackEvent } from '@/lib/gtm';
 import {
   Dialog,
   DialogContent,
@@ -16,6 +17,7 @@ const ContactFormDialog = ({ open, onOpenChange, treatmentName = '' }) => {
   const navigate = useNavigate();
   const treatments = getAllTreatments();
   const startedAtRef = useRef(Date.now());
+  const formStartedRef = useRef(false);
 
   const createEmptyForm = () => ({
     name: '',
@@ -42,10 +44,24 @@ const ContactFormDialog = ({ open, onOpenChange, treatmentName = '' }) => {
       });
       setErrorMessage('');
       startedAtRef.current = Date.now();
+      formStartedRef.current = false;
+
+      trackEvent('form_open', {
+        form_name: 'consultation_dialog',
+        treatment: treatmentName || '',
+      });
     }
   }, [open, treatmentName]);
 
   const handleChange = (e) => {
+    if (!formStartedRef.current) {
+      formStartedRef.current = true;
+      trackEvent('form_start', {
+        form_name: 'consultation_dialog',
+        treatment: treatmentName || '',
+      });
+    }
+
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -89,6 +105,7 @@ const ContactFormDialog = ({ open, onOpenChange, treatmentName = '' }) => {
           name: formData.name.trim(),
           treatment: formData.treatment,
           type: 'enquiry',
+          leadId: createLeadId(),
         },
       });
     } catch (error) {

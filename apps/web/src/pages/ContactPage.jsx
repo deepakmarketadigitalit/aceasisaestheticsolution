@@ -8,10 +8,13 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getAllTreatments } from '@/data/treatments';
 import { sendContactEmail } from '@/lib/contactApi';
+import { createLeadId, trackEvent } from '@/lib/gtm';
 
 const ContactPage = () => {
   const navigate = useNavigate();
   const startedAtRef = useRef(Date.now());
+  const appointmentStartedRef = useRef(false);
+  const inquiryStartedRef = useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [isInquirySubmitting, setIsInquirySubmitting] = useState(false);
@@ -37,6 +40,11 @@ const ContactPage = () => {
   const treatments = getAllTreatments();
 
   const handleChange = (e) => {
+    if (!appointmentStartedRef.current) {
+      appointmentStartedRef.current = true;
+      trackEvent('form_start', { form_name: 'appointment_form' });
+    }
+
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
@@ -87,7 +95,8 @@ const ContactPage = () => {
           name: formData.name.trim(),
           treatment: formData.treatment,
           date: formData.date,
-          type: 'appointment'
+          type: 'appointment',
+          leadId: createLeadId()
         }
       });
     } catch (error) {
@@ -98,6 +107,11 @@ const ContactPage = () => {
   };
 
   const handleInquiryChange = (e) => {
+    if (!inquiryStartedRef.current) {
+      inquiryStartedRef.current = true;
+      trackEvent('form_start', { form_name: 'quick_inquiry_form' });
+    }
+
     setInquiryData({
       ...inquiryData,
       [e.target.name]: e.target.value
@@ -138,7 +152,8 @@ const ContactPage = () => {
       navigate('/thank-you', {
         state: {
           name: inquiryData.name.trim(),
-          type: 'quick-inquiry'
+          type: 'quick-inquiry',
+          leadId: createLeadId()
         }
       });
     } catch (error) {
