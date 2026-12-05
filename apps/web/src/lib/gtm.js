@@ -40,3 +40,36 @@ export function trackLead({ formName, leadType, treatment = '', leadId = '' }) {
 		...(leadId ? { lead_id: leadId } : {}),
 	});
 }
+
+/** Google Ads "Submit lead form" conversion action. */
+const GOOGLE_ADS_CONVERSION = {
+	sendTo: 'AW-18612772127/Znk1CM2d2cUdEJ-6oatF',
+	value: 1.0,
+	currency: 'INR',
+};
+
+/**
+ * Fires the Google Ads lead conversion. Call this from the thank-you page only,
+ * after a successful form submission, so a page view is never counted as a lead.
+ * The gtag helper in index.html queues the command for the Google tag that GTM
+ * loads for AW-18612772127.
+ */
+export function trackGoogleAdsConversion() {
+	if (typeof window === 'undefined') {
+		return;
+	}
+
+	const conversion = {
+		send_to: GOOGLE_ADS_CONVERSION.sendTo,
+		value: GOOGLE_ADS_CONVERSION.value,
+		currency: GOOGLE_ADS_CONVERSION.currency,
+	};
+
+	if (typeof window.gtag === 'function') {
+		window.gtag('event', 'conversion', conversion);
+		return;
+	}
+
+	// Fallback for setups that route Google Ads conversions through GTM triggers.
+	pushToDataLayer({ event: 'conversion', ...conversion });
+}

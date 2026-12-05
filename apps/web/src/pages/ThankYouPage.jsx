@@ -6,7 +6,7 @@ import { CheckCircle2, CalendarDays, MessageCircle, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { trackLead } from '@/lib/gtm';
+import { trackGoogleAdsConversion, trackLead } from '@/lib/gtm';
 
 const LEAD_FORM_NAMES = {
   enquiry: 'consultation_dialog',
@@ -48,6 +48,8 @@ const ThankYouPage = () => {
       treatment: treatment || '',
       leadId,
     });
+
+    trackGoogleAdsConversion();
   }, [leadId, leadType, treatment]);
 
   return (
