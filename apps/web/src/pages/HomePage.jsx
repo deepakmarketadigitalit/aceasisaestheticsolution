@@ -32,7 +32,7 @@ const HomePage = () => {
   }];
   const testimonials = [{
     name: 'Priya Sharma',
-    treatment: 'PRP Hair Treatment',
+    treatment: 'Hair Loss Treatment',
     text: 'Amazing results! My hair fall reduced significantly after just 3 sessions. The team is professional and caring.',
     rating: 5
   }, {
@@ -54,7 +54,7 @@ const HomePage = () => {
   return <>
       <Helmet>
         <title>Aceasis Aesthetic Solution - Best Hair & Skin Clinic in Kolkata</title>
-        <meta name="description" content="Premier hair and skin clinic in Kolkata offering advanced treatments including PRP, laser hair removal, HydraFacial, and more. FDA-approved technologies with experienced professionals." />
+        <meta name="description" content="Premier hair and skin clinic in Kolkata offering advanced treatments including hair loss care, laser hair removal, HydraFacial, and more. FDA-approved technologies with experienced professionals." />
       </Helmet>
 
       <Header />
@@ -225,7 +225,7 @@ const HomePage = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-8">
                 <h3 className="text-3xl font-bold text-white mb-2">Hair Treatments</h3>
-                <p className="text-gray-200 mb-4">PRP, GFC, PRF, Stem Cell & More</p>
+                <p className="text-gray-200 mb-4">Hair Loss, Scalp Health, Hair Care & More</p>
                 <Button className="bg-white text-gray-900 hover:bg-amber-400 hover:text-white">
                   Explore Hair Treatments
                   <ArrowRight className="ml-2 h-4 w-4" />

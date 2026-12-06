@@ -1,7 +1,8 @@
 ## Pages
 - [- Aceasis Aesthetic Solution](/treatment/:id): No description available
-- [Aceasis Aesthetic Solution - Best Hair & Skin Clinic in Kolkata](/): Premier hair and skin clinic in Kolkata offering advanced treatments including PRP, laser hair removal, HydraFacial, and more. FDA-approved technologies with experienced professionals.
+- [Aceasis Aesthetic Solution - Best Hair & Skin Clinic in Kolkata](/): Premier hair and skin clinic in Kolkata offering advanced treatments including hair loss care, laser hair removal, HydraFacial, and more. FDA-approved technologies with experienced professionals.
 - [Contact Us - Book Appointment | Aceasis Aesthetic Solution](/contact): Book your appointment at Aceasis Aesthetic Solution. Visit us at Ramtanu Lahiri Road, New Alipore, Kolkata. Call 9674188313 for consultations.
-- [Hair Treatments - PRP, GFC, PRF, Stem Cell | Aceasis Aesthetic Solution](/hair-treatments): Advanced hair restoration treatments in Kolkata including PRP, GFC Therapy, PRF Therapy, Stem Cell Therapy, and hair fall solutions. Expert care with proven results.
+- [Hair Treatments - Hair Loss, Scalp Health, Hair Care & Thinning | Aceasis Aesthetic Solution](/hair-treatments): Advanced hair and scalp treatments in Kolkata including hair loss treatment, scalp health care, hair care, and hair thinning solutions. Expert care at Aceasis Aesthetic Solution.
 - [Our Expert Team - Certified Dermatologists | Aceasis Aesthetic Solution](/team): Meet our team of experienced, certified dermatologists and aesthetic specialists. Expert care from qualified professionals at Aceasis Aesthetic Solution, Kolkata.
 - [Skin Treatments - Laser, HydraFacial, Peels & More | Aceasis Aesthetic Solution](/skin-treatments): Professional skin treatments in Kolkata including laser hair removal, HydraFacial, chemical peels, acne treatment, pigmentation removal, HIFU, Botox, and more.
+- [Thank You | Aceasis Aesthetic Solution](/thank-you): No description available

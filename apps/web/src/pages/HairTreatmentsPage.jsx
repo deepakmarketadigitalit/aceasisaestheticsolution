@@ -13,10 +13,10 @@ const HairTreatmentsPage = () => {
   return (
     <>
       <Helmet>
-        <title>Hair Treatments - PRP, GFC, PRF, Stem Cell | Aceasis Aesthetic Solution</title>
+        <title>Hair Treatments - Hair Loss, Scalp Health, Hair Care & Thinning | Aceasis Aesthetic Solution</title>
         <meta
           name="description"
-          content="Advanced hair restoration treatments in Kolkata including PRP, GFC Therapy, PRF Therapy, Stem Cell Therapy, and hair fall solutions. Expert care with proven results."
+          content="Advanced hair and scalp treatments in Kolkata including hair loss treatment, scalp health care, hair care, and hair thinning solutions. Expert care at Aceasis Aesthetic Solution."
         />
       </Helmet>
 
