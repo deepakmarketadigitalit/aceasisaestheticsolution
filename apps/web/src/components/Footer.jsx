@@ -7,7 +7,6 @@ const Footer = () => {
     { name: 'Home', path: '/' },
     { name: 'Hair Treatments', path: '/hair-treatments' },
     { name: 'Skin Treatments', path: '/skin-treatments' },
-    { name: 'Before & After', path: '/before-after' },
     { name: 'Team', path: '/team' },
     { name: 'Contact', path: '/contact' }
   ];
