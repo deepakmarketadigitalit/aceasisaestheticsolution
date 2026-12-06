@@ -115,6 +115,68 @@ export const treatments = {
       image: 'https://images.pexels.com/photos/27138340/pexels-photo-27138340.jpeg?auto=compress&cs=tinysrgb&w=1200',
       beforeImage: 'https://images.unsplash.com/photo-1590540179852-2110a54f813a',
       afterImage: 'https://images.unsplash.com/photo-1636708115148-cbfceb838f3f'
+    },
+    {
+      id: 'stem-cell-therapy',
+      category: 'hair',
+      name: 'Stem Cell Hair Therapy',
+      shortName: 'Stem Cell Therapy',
+      description: 'Revolutionary regenerative treatment using stem cells to restore hair follicles and promote natural hair growth.',
+      detailedDescription: 'Stem Cell Hair Therapy represents the pinnacle of hair restoration technology. This groundbreaking treatment harnesses the regenerative power of stem cells to awaken dormant hair follicles and create new pathways for hair growth. By introducing stem cell-derived growth factors and cytokines, this therapy promotes cellular regeneration at the deepest level, offering hope for even advanced hair loss cases.',
+      benefits: [
+        'Activates dormant hair follicles',
+        'Promotes new hair follicle formation',
+        'Reverses miniaturization of hair follicles',
+        'Suitable for advanced hair loss',
+        'Long-term hair restoration',
+        'Improves scalp health significantly',
+        'Natural and biocompatible treatment',
+        'Scientifically advanced solution'
+      ],
+      procedure: [
+        'Comprehensive scalp analysis and consultation',
+        'Stem cell preparation from blood or other sources',
+        'Advanced processing and concentration',
+        'Precise delivery to targeted scalp areas',
+        'Procedure time: 60-90 minutes',
+        'Minimal recovery time needed'
+      ],
+      duration: '60-90 minutes',
+      sessions: '3-4 sessions recommended',
+      image: 'https://images.pexels.com/photos/36963686/pexels-photo-36963686.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      beforeImage: 'https://images.unsplash.com/photo-1590540179852-2110a54f813a',
+      afterImage: 'https://images.unsplash.com/photo-1636708115148-cbfceb838f3f'
+    },
+    {
+      id: 'hair-fall-solutions',
+      category: 'hair',
+      name: 'Hair Fall & Thinning Solutions',
+      shortName: 'Hair Fall Solutions',
+      description: 'Comprehensive treatment programs combining multiple therapies to address hair fall and thinning issues.',
+      detailedDescription: 'Our Hair Fall & Thinning Solutions program offers a holistic approach to combat hair loss. After detailed diagnosis to identify the root cause (hormonal imbalance, nutritional deficiency, stress, or genetic factors), we create a customized treatment plan combining the most effective therapies. This may include medical treatments, nutritional supplements, topical solutions, and advanced procedures tailored to your specific needs.',
+      benefits: [
+        'Customized treatment based on cause',
+        'Addresses root cause, not just symptoms',
+        'Combines multiple effective therapies',
+        'Suitable for men and women',
+        'Treats various types of hair loss',
+        'Includes nutritional guidance',
+        'Regular monitoring and adjustments',
+        'Comprehensive aftercare support'
+      ],
+      procedure: [
+        'Detailed consultation and scalp analysis',
+        'Diagnostic tests to identify causes',
+        'Personalized treatment plan creation',
+        'Combination of medications, supplements, and procedures',
+        'Regular follow-ups and progress monitoring',
+        'Treatment duration varies by individual needs'
+      ],
+      duration: 'Varies by treatment plan',
+      sessions: 'Customized program',
+      image: 'https://images.pexels.com/photos/9755382/pexels-photo-9755382.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      beforeImage: 'https://images.unsplash.com/photo-1587225438173-701d7edc94f9',
+      afterImage: 'https://images.unsplash.com/photo-1590540179852-2110a54f813a'
     }
   ],
   skin: [
