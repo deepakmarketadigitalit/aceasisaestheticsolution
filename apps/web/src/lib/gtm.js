@@ -1,6 +1,6 @@
 /**
  * Helpers for pushing events into the Google Tag Manager dataLayer.
- * GTM is loaded in index.html (container GTM-PDCCN9NB).
+ * GTM is loaded in index.html (container GTM-W824DW2C).
  */
 
 /** Pushes any payload into the GTM dataLayer. */
