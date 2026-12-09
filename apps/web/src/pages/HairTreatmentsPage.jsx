@@ -1,5 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MessageCircle, Phone, Star } from 'lucide-react';
 import Header from '@/components/Header';
@@ -50,7 +51,14 @@ const HairTreatmentsPage = () => {
                 </div>
                 <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                   Expert-led hair fall, hair thinning and scalp treatments in Kolkata — trusted by our patients for safe,
-                  personalized hair restoration plans.
+                  personalized hair restoration plans.{' '}
+                  <Link
+                    to="/contact"
+                    className="font-semibold text-amber-700 underline decoration-amber-400 decoration-2 underline-offset-4 hover:text-rose-700"
+                  >
+                    Contact us
+                  </Link>{' '}
+                  for a consultation.
                 </p>
               </div>
             </motion.div>
