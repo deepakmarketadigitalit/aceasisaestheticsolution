@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MessageCircle, Phone, Star } from 'lucide-react';
+import { Facebook, Instagram, MessageCircle, Phone, Star } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import TreatmentCard from '@/components/TreatmentCard';
@@ -60,6 +60,26 @@ const HairTreatmentsPage = () => {
                   </Link>{' '}
                   for a consultation.
                 </p>
+                <div className="flex items-center justify-center gap-3">
+                  <a
+                    href="https://www.facebook.com/aceasishairandskin"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Aceasis on Facebook"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1877F2] shadow-sm ring-1 ring-gray-200 transition-all duration-300 hover:bg-[#1877F2] hover:text-white"
+                  >
+                    <Facebook className="h-5 w-5" />
+                  </a>
+                  <a
+                    href="https://www.instagram.com/aceasis_aesthetic/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Aceasis on Instagram"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-rose-600 shadow-sm ring-1 ring-gray-200 transition-all duration-300 hover:bg-gradient-to-r hover:from-amber-600 hover:to-rose-600 hover:text-white"
+                  >
+                    <Instagram className="h-5 w-5" />
+                  </a>
+                </div>
               </div>
             </motion.div>
 
