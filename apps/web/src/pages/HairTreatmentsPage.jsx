@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { MessageCircle, Phone } from 'lucide-react';
+import { MessageCircle, Phone, Star } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import TreatmentCard from '@/components/TreatmentCard';
@@ -34,10 +34,25 @@ const HairTreatmentsPage = () => {
               <h1 className="text-5xl md:text-6xl font-bold mb-6">
                 Hair <span className="bg-gradient-to-r from-amber-600 to-rose-600 bg-clip-text text-transparent">Treatments</span>
               </h1>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Advanced hair restoration and regeneration treatments using cutting-edge technologies. 
-                Restore your confidence with our scientifically proven solutions.
-              </p>
+              <div className="flex flex-col items-center gap-5">
+                <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-amber-200 bg-white/80 px-5 py-2.5 shadow-sm backdrop-blur">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-base font-bold shadow-sm ring-1 ring-gray-200">
+                    <span className="bg-gradient-to-r from-blue-500 via-red-500 to-amber-500 bg-clip-text text-transparent">G</span>
+                  </span>
+                  <span className="flex items-center gap-0.5" aria-label="Rated 4.8 out of 5 stars">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-4 w-4 fill-amber-500 text-amber-500" />
+                    ))}
+                  </span>
+                  <span className="text-sm font-semibold text-gray-900">4.8</span>
+                  <span className="h-4 w-px bg-gray-200" />
+                  <span className="text-sm font-medium text-gray-600">33+ Google reviews</span>
+                </div>
+                <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                  Expert-led hair fall, hair thinning and scalp treatments in Kolkata — trusted by our patients for safe,
+                  personalized hair restoration plans.
+                </p>
+              </div>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
