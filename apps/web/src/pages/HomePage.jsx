@@ -53,8 +53,8 @@ const HomePage = () => {
   }];
   return <>
       <Helmet>
-        <title>Aceasis Aesthetic Solution - Best Hair & Skin Clinic in Kolkata</title>
-        <meta name="description" content="Premier hair and skin clinic in Kolkata offering advanced treatments including hair loss care, laser hair removal, HydraFacial, and more. FDA-approved technologies with experienced professionals." />
+        <title>Aceasis Aesthetic Solution | Hair &amp; Skin Clinic Kolkata</title>
+        <meta name="description" content="Discover advanced hair and skin treatments at Aceasis Aesthetic Solution, Kolkata. Book your consultation for PRP, PRF, GFC and skin treatments." />
       </Helmet>
 
       <Header />
